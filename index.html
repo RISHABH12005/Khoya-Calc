@@ -2,14 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#000000"><meta name="description" content="Khoa — a simple Hindi and English market weight and price calculator.">
+<meta name="theme-color" id="themeColor" content="#f4f6f1"><meta name="description" content="Khoa — a simple Hindi and English market weight and price calculator.">
 <title>Khoa — Market Calculator</title>
 <style>
 :root{color-scheme:light;--bg:#f5f6fa;--card:#fff;--ink:#172033;--muted:#697386;--line:#e5e8ef;--accent:#f2e5a2;--soft:#fbf7e8;--field:#fbfcff;--shadow:0 18px 55px rgba(24,39,75,.09)}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#000000;--card:#000000;--ink:#f5f5f5;--muted:#a3a3a3;--line:#292929;--accent:#f2e5a2;--soft:#000000;--field:#000000;--shadow:0 18px 55px rgba(0,0,0,.65)}
 *{box-sizing:border-box;-webkit-user-select:none;user-select:none}input{-webkit-user-select:text;user-select:text}body{margin:0;background:radial-gradient(ellipse at 12% 0%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 36%),var(--bg);color:var(--ink);font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
 button,input{font:inherit}button{cursor:pointer}.wrap{max-width:980px;margin:auto;padding:24px 18px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:34px}.brand{display:flex;align-items:center;gap:12px}.brand h1{font-size:23px;line-height:1;margin:0;letter-spacing:-.7px}.brand small{display:block;color:var(--muted);font-size:12px;margin-top:4px}.tools{display:flex;gap:8px;flex-wrap:wrap}.tool{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:11px;padding:9px 12px;font-weight:700;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}.tool:hover{background:var(--soft);border-color:var(--accent);transform:translateY(-1px)}.tool:active{transform:translateY(0) scale(.97)}.tool:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:2px}.tool[aria-pressed="true"]{border-color:var(--accent);background:var(--soft)}.icon-tool{width:40px;height:40px;min-width:40px;padding:0;display:inline-grid;place-items:center;font-size:20px;line-height:1;border-radius:12px}.theme-tool{display:inline-grid;place-items:center}.theme-icon{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:var(--soft);color:var(--ink);font-size:19px;line-height:1;transition:transform .22s ease,background .22s ease,color .22s ease}.theme-tool:hover .theme-icon{transform:rotate(-18deg);background:var(--accent);color:#171717}.theme-tool[aria-pressed="true"] .theme-icon{background:var(--accent);color:#171717}.theme-tool:active .theme-icon{transform:scale(.9)}.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.75fr);gap:18px;align-items:start}.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:23px;box-shadow:var(--shadow);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;animation:rise .55s both}.panel:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:0 22px 65px rgba(24,39,75,.12)}.side{animation-delay:.08s}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.switches{display:flex;gap:8px;background:var(--field);border:1px solid var(--line);padding:5px;border-radius:14px;margin-bottom:22px}.switches button{flex:1;border:0;border-radius:10px;padding:11px 8px;background:transparent;color:var(--muted);font-weight:750}.switches button.active{background:var(--accent);color:#171717}.field-label{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:13px;font-weight:700;margin:0 0 8px}.input-wrap{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:14px;background:var(--field);padding:0 14px}.input-wrap:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent)}.prefix{font-size:20px;font-weight:750;color:var(--muted);padding-right:9px}.inline-action{border:0;background:transparent;color:var(--muted);font-size:23px;line-height:1;padding:8px;border-radius:8px}.inline-action:hover{background:var(--soft);color:var(--ink)}.input-wrap input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:27px;font-weight:750;padding:16px 0}.input-wrap input::placeholder{color:var(--muted);opacity:.55}.rate-row{display:grid;grid-template-columns:1fr;gap:12px;margin-top:17px}.rate-box{background:var(--field);border:1px solid var(--line);border-radius:14px;padding:13px}.rate-box label{display:block;color:var(--muted);font-size:12px;font-weight:700;margin-bottom:6px}.rate-input{display:flex;align-items:center;gap:5px}.rate-input span{font-weight:750;color:var(--muted)}.rate-input input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-weight:750;font-size:18px}.save-rate{border:1px solid var(--line);background:var(--accent);color:#171717;border-radius:9px;padding:7px 12px;font-size:12px;font-weight:800;white-space:nowrap;transition:transform .16s ease,filter .16s ease}.save-rate:hover{filter:brightness(.96);transform:translateY(-1px)}.save-rate:active{transform:scale(.97)}.save-rate:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 65%,transparent);outline-offset:2px}.rate-status{display:block;min-height:16px;color:var(--muted);font-size:11px;margin-top:5px}.rate-box small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.result{margin-top:18px;background:var(--soft);border-radius:16px;padding:18px}.result-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.result-label{font-size:12px;color:var(--muted);font-weight:750;text-transform:uppercase;letter-spacing:.8px}.result-value{font-size:clamp(30px,5vw,42px);font-weight:850;letter-spacing:-1px;margin:5px 0 0;overflow-wrap:anywhere}.result-sub{font-size:13px;color:var(--muted);margin-top:5px}.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.preset{transition:transform .16s ease,border-color .16s ease,background .16s ease}.preset:hover{transform:translateY(-2px);border-color:var(--accent);background:var(--soft)}.preset:active{transform:scale(.97)}.preset:focus-visible,.guide-btn:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 65%,transparent);outline-offset:2px}.preset{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700}.side h3{font-size:17px;margin:0 0 12px}.side p{color:var(--muted);font-size:14px;margin:0 0 14px}.guide-btn{width:100%;border:0;background:var(--accent);color:#171717;border-radius:12px;padding:15px 14px;font-weight:750;margin-top:7px;font-size:16px}.guide{display:none;margin-top:15px;border-top:1px solid var(--line);padding-top:14px}.guide.open{display:block}.guide-row{padding:11px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-size:14px}.guide-row:last-child{border-bottom:0}.guide-row strong{text-align:right;color:var(--ink)}.guide-table-wrap{width:100%;max-width:100%;overflow:hidden;margin-top:10px;border:1px solid var(--line);border-radius:12px}.guide-table{width:100%;max-width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;text-align:left;font-size:13px}.guide-table th,.guide-table td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle;overflow-wrap:anywhere;word-break:normal}.guide-table th{background:var(--field);color:var(--muted);font-size:12px;font-weight:800}.guide-table th:first-child{width:36%}.guide-table th:nth-child(2),.guide-table td:nth-child(2){width:29%}.guide-table th:nth-child(3){width:35%}.guide-table td:first-child{width:36%;font-weight:750;white-space:normal}.guide-table td:last-child{width:35%;font-weight:700;white-space:normal}.guide-table tr:last-child td{border-bottom:0}.hint{color:var(--muted);font-size:12px;margin-top:8px}
-@media(max-width:900px){.layout{grid-template-columns:1fr}.side{order:2}}\n@media(min-width:1024px){
+@media(max-width:900px){.layout{grid-template-columns:1fr}.side{order:2}}
+@media(min-width:1024px){
   .wrap{max-width:1200px}
   .layout{grid-template-columns:minmax(0,1.35fr) minmax(360px,.9fr);gap:22px;align-items:start}
   .side{order:initial;min-width:0}
@@ -23,13 +24,161 @@ button,input{font:inherit}button{cursor:pointer}.wrap{max-width:980px;margin:aut
 }
 @media(max-width:720px){.wrap{padding:17px 13px 35px}.top{margin-bottom:27px;align-items:flex-start}.brand h1{font-size:20px}.tools{justify-content:flex-end}.tool{padding:8px 10px;font-size:13px}.layout{grid-template-columns:1fr}.panel{padding:18px;border-radius:18px}.side{order:2}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 @media(max-width:390px){.top{gap:8px}.tools{gap:5px}.tool{padding:7px 8px;font-size:12px}.rate-row{gap:8px}.rate-box{padding:10px}}
+:root{
+  color-scheme:light;
+  --bg:#f4f6f1;
+  --card:#fff;
+  --ink:#17251e;
+  --muted:#6d7b72;
+  --line:#e1e8e1;
+  --accent:#c8ed78;
+  --soft:#f0f7e5;
+  --field:#fafcf9;
+  --shadow:0 16px 46px rgba(27,54,38,.08);
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#111a15;
+  --card:#1a251e;
+  --ink:#eef5ed;
+  --muted:#a6b5a9;
+  --line:#344238;
+  --accent:#c8ed78;
+  --soft:#26352a;
+  --field:#151f19;
+  --shadow:0 16px 46px rgba(0,0,0,.22);
+}
+body{
+  min-height:100vh;
+  background:radial-gradient(ellipse at 12% 0%,color-mix(in srgb,var(--accent) 17%,transparent),transparent 38%),var(--bg);
+}
+.wrap{width:min(100%,1120px);padding:30px 24px 56px}
+.top{margin-bottom:26px}
+.brand{min-width:0}
+.brand h1{font-size:25px;letter-spacing:-.9px}
+.brand small{font-size:13px}
+.tools{gap:9px}
+.tool,.preset,.save-rate,.guide-btn,.switches button,.inline-action{min-height:44px}
+.tool{border-radius:13px}
+.icon-tool{width:44px;height:44px;min-width:44px;border-radius:13px}
+.layout{grid-template-columns:minmax(0,1.1fr) minmax(390px,.95fr);gap:22px}
+.panel{min-width:0;padding:27px;border-radius:24px;box-shadow:var(--shadow)}
+.panel:hover{box-shadow:0 20px 52px rgba(27,54,38,.12)}
+.switches{margin-bottom:25px;border-radius:15px}
+.switches button{border-radius:11px;font-size:15px}
+.switches button.active,.preset.selected{background:var(--accent);border-color:var(--accent);color:#183323}
+.field-label{font-size:14px}
+.input-wrap{min-height:76px;border-radius:16px}
+.input-wrap input{font-size:30px}
+.rate-row{margin-top:19px}
+.rate-box{padding:15px;border-radius:16px}
+.rate-box label{font-size:13px}
+.rate-input input{font-size:20px}
+.save-rate{padding:8px 14px;border:0}
+.presets-label{margin:17px 0 7px;color:var(--muted);font-size:12px;font-weight:750;letter-spacing:.04em;text-transform:uppercase}
+.presets{gap:9px;margin-top:0}
+.preset{padding:8px 15px}
+.preset.selected{font-weight:800}
+.preset:focus-visible,.guide-btn:focus-visible,.inline-action:focus-visible,.save-rate:focus-visible{
+  outline:3px solid color-mix(in srgb,var(--accent) 70%,transparent);outline-offset:2px
+}
+.result{margin-top:20px;padding:20px;border-radius:18px}
+.result-top{align-items:center}
+.result-label{font-size:12px;letter-spacing:1px}
+.result-value{font-size:clamp(34px,5vw,46px);letter-spacing:-1.3px}
+.result-sub{font-size:14px}
+.copy-btn{
+  min-height:40px;padding:8px 12px;border:1px solid var(--line);border-radius:11px;
+  background:var(--card);color:var(--ink);font-size:13px;font-weight:750;
+  transition:background .16s ease,border-color .16s ease,transform .16s ease
+}
+.copy-btn:hover:not(:disabled){background:var(--accent);border-color:var(--accent);color:#183323}
+.copy-btn:active:not(:disabled){transform:scale(.97)}
+.copy-btn:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 70%,transparent);outline-offset:2px}
+.copy-btn:disabled{cursor:not-allowed;opacity:.5}
+.copy-status{min-height:18px;margin-top:8px;color:var(--muted);font-size:12px}
+.guide-btn{margin-top:0;border-radius:13px}
+.guide.open{animation:rise .2s ease both}
+.guide-table-wrap{overflow-x:auto;border-radius:14px}
+.guide-table{min-width:0}
+.guide-table th,.guide-table td{padding:12px 10px}
+.guide-table td:first-child{font-weight:750}
+.guide-table td:last-child{font-weight:700}
+.tool:focus-visible,.switches button:focus-visible{
+  outline:3px solid color-mix(in srgb,var(--accent) 70%,transparent);outline-offset:2px
+}
+.reset-tool .reset-icon{display:inline-grid;place-items:center;font-size:23px;line-height:1;transition:transform .42s cubic-bezier(.2,.8,.2,1)}
+.reset-tool:hover .reset-icon{transform:rotate(180deg)}
+.reset-tool:active .reset-icon{transform:rotate(360deg) scale(.82)}
+.lang-icon{
+  width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;
+  stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease,color .2s ease
+}
+.lang-tool:hover .lang-icon{transform:rotate(-8deg) scale(1.08);color:var(--accent)}
+.lang-tool:active .lang-icon{transform:scale(.88)}
+.theme-tool{position:relative}
+.theme-icon{
+  position:absolute;inset:0;margin:auto;width:24px;height:24px;display:block;
+  fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+  background:transparent;border-radius:0;color:var(--ink);
+  transition:none;transform:none;opacity:1
+}
+.theme-icon-moon{display:none;fill:var(--ink);stroke:none}
+.theme-icon-sun{display:block;stroke-width:2.1;stroke:var(--ink)}
+.theme-tool[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#183323}
+.theme-tool[aria-pressed="true"] .theme-icon-moon{display:block;fill:#183323}
+.theme-tool[aria-pressed="true"] .theme-icon-sun{display:none}
+.theme-tool:hover,.theme-tool:active{transform:none}
+.theme-tool:hover .theme-icon,.theme-tool:active .theme-icon{
+  background:transparent;color:var(--ink);filter:none;transform:none;scale:1
+}
+.theme-tool:active .theme-icon{scale:.86}
+.tools{flex-wrap:nowrap;flex-shrink:0;align-items:center}
+@media(max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .side{order:2}
+}
+@media(min-width:901px){
+  .guide-table th:first-child,.guide-table td:first-child{width:25%}
+  .guide-table th:nth-child(2),.guide-table td:nth-child(2){width:42%}
+  .guide-table th:nth-child(3),.guide-table td:nth-child(3){width:33%}
+}
+@media(max-width:600px){
+  .wrap{padding:18px 14px calc(28px + env(safe-area-inset-bottom))}
+  .top{align-items:center;gap:12px;margin-bottom:20px}
+  .brand h1{font-size:22px}
+  .brand small{font-size:11px;line-height:1.35}
+  .tools{gap:4px}
+  .tools .icon-tool{width:40px;height:44px;min-width:40px}
+  .panel{padding:19px;border-radius:20px}
+  .switches{gap:4px;padding:4px;margin-bottom:21px}
+  .switches button{min-width:0;padding:10px 5px;font-size:13px}
+  .field-label{align-items:flex-start;font-size:12px}
+  .input-wrap{min-height:68px;padding:0 12px}
+  .input-wrap input{font-size:26px}
+  .rate-box{padding:13px}
+  .result{padding:17px}
+  .guide-table{font-size:12px}
+  .guide-table th,.guide-table td{padding:10px 7px}
+}
+@media(max-width:370px){
+  .wrap{padding-right:11px;padding-left:11px}
+  .panel{padding:15px}
+  .tools{gap:4px}
+  .tool{width:40px;height:40px;min-width:40px}
+  .result-top{align-items:flex-start}
+  .copy-btn{padding:7px 9px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="top">
   <div class="brand"><div><h1>Khoa</h1><small id="tagline">Market weight & price calculator</small></div></div>
-  <div class="tools"><button class="tool icon-tool" id="resetBtn" type="button" title="Reset calculator" aria-label="Reset calculator">↻</button><button class="tool icon-tool" id="langBtn" type="button" title="Switch language" aria-label="Switch language" aria-pressed="false">文</button><button class="tool icon-tool theme-tool" id="themeBtn" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-icon" id="themeIcon" aria-hidden="true">☾</span></button></div>
+  <div class="tools"><button class="tool icon-tool reset-tool" id="resetBtn" type="button" title="Reset calculator" aria-label="Reset calculator"><span class="reset-icon" aria-hidden="true">↻</span></button><button class="tool icon-tool lang-tool" id="langBtn" type="button" title="Switch language" aria-label="Switch language" aria-pressed="false"><svg class="lang-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 0 0 18m0-18a14 14 0 0 1 0 18"></path></svg></button><button class="tool icon-tool theme-tool" id="themeBtn" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg class="theme-icon theme-icon-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"></path></svg><svg class="theme-icon theme-icon-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg></button></div>
 </header>
 <main class="layout">
 <section class="panel">
@@ -38,12 +187,13 @@ button,input{font:inherit}button{cursor:pointer}.wrap{max-width:980px;margin:aut
     <button id="weightMode" type="button" role="tab" aria-selected="false">Grams → Rupees</button>
   </div>
   <label class="field-label" for="amount"><span id="amountLabel">Money to spend</span><span id="unitHint">Enter a number</span></label>
-  <div class="input-wrap"><span class="prefix" id="inputPrefix">₹</span><input id="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="100" aria-label="Amount"><button class="inline-action" id="clearBtn" type="button" aria-label="Clear amount" title="Clear amount">×</button></div>
+  <div class="input-wrap"><span class="prefix" id="inputPrefix">₹</span><input id="amount" type="text" inputmode="decimal" autocomplete="off" aria-label="Amount"><button class="inline-action" id="clearBtn" type="button" aria-label="Clear amount" title="Clear amount">×</button></div>
   <div class="rate-row">
     <div class="rate-box"><label id="rateLabel" for="rate">Rate per 1 kg</label><div class="rate-input"><span>₹</span><input id="rate" type="text" inputmode="decimal" value="0" aria-label="Price per kilogram"><button class="save-rate" id="saveRateBtn" type="button">Save</button></div><small id="rateHint">Change this to match the shop price</small><small class="rate-status" id="rateStatus" role="status" aria-live="polite"></small></div>
   </div>
-  <div class="presets" id="presets" aria-label="Quick amounts"><button class="preset" type="button" data-value="250">250 g</button><button class="preset" type="button" data-value="500">500 g</button><button class="preset" type="button" data-value="750">750 g</button><button class="preset" type="button" data-value="1000">1 kg</button></div>
-  <div class="result" aria-live="polite"><div class="result-top"><div class="result-label" id="resultLabel">You will get</div></div><div class="result-value" id="resultValue">277.78 g</div><div class="result-sub" id="resultSub">For ₹100 at ₹360 per kg</div></div>
+  <div class="presets-label" id="presetsLabel">Common picks</div>
+  <div class="presets" id="presets" role="group" aria-labelledby="presetsLabel"><button class="preset" type="button" data-value="250">250 g</button><button class="preset" type="button" data-value="500">500 g</button><button class="preset" type="button" data-value="750">750 g</button><button class="preset" type="button" data-value="1000">1 kg</button></div>
+  <div class="result"><div class="result-top"><div class="result-label" id="resultLabel">You will get</div><button class="copy-btn" id="copyBtn" type="button" disabled>Copy result</button></div><div class="result-value" id="resultValue" aria-live="polite">—</div><div class="result-sub" id="resultSub">Enter a valid number greater than zero.</div><div class="copy-status" id="copyStatus" role="status" aria-live="polite"></div></div>
 </section>
 <aside class="panel side">
   <button class="guide-btn" id="guideBtn" type="button" aria-expanded="false" aria-controls="guide">Quick reference</button>
@@ -72,33 +222,82 @@ button,input{font:inherit}button{cursor:pointer}.wrap{max-width:980px;margin:aut
 const $=id=>document.getElementById(id);
 const read=(key,fallback)=>{try{return localStorage.getItem(key)||fallback;}catch{return fallback;}};
 const save=(key,value)=>{try{localStorage.setItem(key,value);}catch{}};
-const state={lang:read('khoa-lang','en'),mode:read('khoa-mode','money'),theme:read('khoa-theme','light')};
+const state={lang:read('khoa-lang','en'),mode:read('khoa-mode','money'),theme:read('khoa-theme','light'),presetSelection:null};
 if(!['en','hi'].includes(state.lang))state.lang='en';if(!['money','weight'].includes(state.mode))state.mode='money';if(!['light','dark'].includes(state.theme))state.theme='light';
 const copy={
 en:{tagline:'Market weight & price calculator',eyebrow:'Simple market maths',heading:'Know the weight for your money.',subheading:'Convert rupees into grams, or grams into rupees — at any rate.',money:'Rupees → Grams',weight:'Grams → Rupees',amountMoney:'Money to spend',amountWeight:'Weight in grams',unit:'Enter a number',rate:'Rate per 1 kg',rateHint:'Change this to match the shop price',saveRate:'Save',rateSaved:'Rate saved for future visits.',rateInvalid:'Enter a rate greater than zero.',base:'Base weight',baseHint:'Usually 1000 grams = 1 kg',resultMoney:'You will get',resultWeight:'Price to pay',quick:'Quick reference',guideIntro:'English meaning → Hindi words to say:',reset:'Reset',clear:'Clear amount',g1l:'¼ kilogram (250 grams)',g1v:'Ek paav (एक पाव)',g2l:'½ kilogram (500 grams)',g2v:'Aadha kilo (आधा किलो)',g3l:'¾ kilogram (750 grams)',g3v:'Paune kilo (पौन किलो)',g4l:'1 kilogram (1000 grams)',g4v:'Ek kilo (एक किलो)',g5l:'1¼ kilograms (1250 grams)',g5v:'Sawa kilo (सवा किलो)',g6l:'1½ kilograms (1500 grams)',g6v:'Dedh kilo (डेढ़ किलो)',g7l:'1¾ kilograms (1750 grams)',g7v:'Paune do kilo (पौने दो किलो)',footer:'Khoa · A simple calculator for everyday shopping',dark:'Dark',light:'Light',moneySub:(a,r)=>'For ₹'+a+' at ₹'+r+' per kg',weightSub:(a,r)=>a+' grams at ₹'+r+' per kg',invalid:'Enter a valid number greater than zero.',guideClose:'Hide guide',guideOpen:'Guide for English speakers'},
 hi:{tagline:'बाज़ार का वज़न और कीमत कैलकुलेटर',eyebrow:'आसान हिसाब',heading:'पैसों के हिसाब से वज़न जानें।',subheading:'रुपयों को ग्राम में या ग्राम को रुपयों में बदलें — किसी भी भाव पर।',money:'रुपये → ग्राम',weight:'ग्राम → रुपये',amountMoney:'कितने रुपये देने हैं',amountWeight:'वज़न ग्राम में',unit:'संख्या लिखें',rate:'1 किलो का भाव',rateHint:'दुकान के भाव के अनुसार बदलें',saveRate:'सेव करें',rateSaved:'भाव सेव हो गया।',rateInvalid:'शून्य से अधिक भाव लिखें।',base:'आधार वज़न',baseHint:'आमतौर पर 1000 ग्राम = 1 किलो',resultMoney:'आपको मिलेगा',resultWeight:'देने होंगे',quick:'जल्दी देखें',quickDesc:'मौजूदा भाव पर आम मात्रा की कीमत।',guide:'अंग्रेज़ी बोलने वालों के लिए गाइड',guideIntro:'बाज़ार में इस्तेमाल होने वाले हिन्दी शब्द:',reset:'रीसेट',clear:'राशि हटाएँ',g1l:'¼ किलो (250 ग्राम)',g1v:'एक पाव',g2l:'½ किलो (500 ग्राम)',g2v:'आधा किलो',g3l:'¾ किलो (750 ग्राम)',g3v:'पौन किलो',g4l:'1 किलो (1000 ग्राम)',g4v:'एक किलो',g5l:'1¼ किलो (1250 ग्राम)',g5v:'सवा किलो',g6l:'1½ किलो (1500 ग्राम)',g6v:'डेढ़ किलो',g7l:'1¾ किलो (1750 ग्राम)',g7v:'पौने दो किलो',g1:'¼ किलो = 250 ग्राम',g2:'½ किलो = 500 ग्राम',g3:'¾ किलो = 750 ग्राम',g4:'1 किलो = 1000 ग्राम',guideTip:'उदाहरण: “ढाई सौ ग्राम” का मतलब 250 ग्राम है।',footer:'Khoa · रोज़मर्रा की खरीदारी के लिए आसान कैलकुलेटर',dark:'डार्क',light:'लाइट',moneySub:(a,r)=>'₹'+a+' के लिए, ₹'+r+' प्रति किलो के भाव से',weightSub:(a,r)=>a+' ग्राम का भाव, ₹'+r+' प्रति किलो',invalid:'कृपया शून्य से बड़ी सही संख्या लिखें।',guideClose:'गाइड छिपाएँ',guideOpen:'अंग्रेज़ी बोलने वालों के लिए गाइड'}
+};
+const copyText={
+en:{label:'Copy result',copied:'Copied to clipboard.',error:'Could not copy result.'},
+hi:{label:'नतीजा कॉपी करें',copied:'क्लिपबोर्ड पर कॉपी हो गया।',error:'नतीजा कॉपी नहीं हो सका।'}
 };
 const toAscii=s=>String(s).replace(/[०-९]/g,d=>'०१२३४५६७८९'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).trim();
 const parse=id=>{const s=toAscii($(id).value);if(!s||!/^(?:\d+\.?\d*|\.\d+)$/.test(s))return NaN;return Number(s)};
 const digits=n=>{const v=Number.isFinite(n)?n.toLocaleString('en-IN',{maximumFractionDigits:2}):'—';return state.lang==='hi'?v.replace(/\d/g,d=>'०१२३४५६७८९'[Number(d)]):v};
 const fmtMoney=n=>'₹'+digits(n);
 function localizeInputs(){['amount','rate'].forEach(id=>{const n=parse(id);if(Number.isFinite(n))$(id).value=digits(n);});}
-function render(){const t=copy[state.lang];const presetValues=state.mode==='money'?[50,100,200,500]:[250,500,750,1000];document.querySelectorAll('.preset').forEach((b,i)=>{const value=presetValues[i];b.dataset.value=String(value);b.textContent=state.mode==='money'?'₹'+value:(value===1000?'1 kg':value+' g');b.setAttribute('aria-label',(state.mode==='money'?'Set amount to ₹':'Set weight to ')+value+(state.mode==='money'?'':' grams'));b.classList.toggle('selected',value===parse('amount'));});document.documentElement.lang=state.lang; $('tagline').textContent=t.tagline;$('moneyMode').textContent=t.money;$('weightMode').textContent=t.weight;$('amountLabel').textContent=state.mode==='money'?t.amountMoney:t.amountWeight;$('unitHint').textContent=t.unit;$('rateLabel').textContent=t.rate;$('rateHint').textContent=t.rateHint;$('saveRateBtn').textContent=t.saveRate;$('resultLabel').textContent=state.mode==='money'?t.resultMoney:t.resultWeight;$('guideBtn').textContent=t.quick;$('guideBtn').setAttribute('aria-expanded',$('guide').classList.contains('open'));$('guideIntro').textContent=t.guideIntro;$('quantityHead').textContent=state.lang==='en'?'Quantity':'मात्रा';$('englishHead').textContent=state.lang==='en'?'English':'अंग्रेज़ी';$('hindiHead').textContent=state.lang==='en'?'Hindi':'हिन्दी';$('resetBtn').title=t.reset;$('clearBtn').title=t.clear;$('clearBtn').setAttribute('aria-label',t.clear);$('themeIcon').textContent=state.theme==='dark'?'☀':'☾';$('themeBtn').setAttribute('aria-label',state.theme==='dark'?t.light:t.dark);$('themeBtn').setAttribute('aria-pressed',state.theme==='dark');$('themeBtn').title=state.theme==='dark'?t.light:t.dark;$('langBtn').textContent='文';$('langBtn').setAttribute('aria-label',state.lang==='en'?'Switch language to Hindi':'Switch language to English');$('langBtn').setAttribute('aria-pressed',state.lang==='hi');$('langBtn').title=state.lang==='en'?'हिन्दी में बदलें':'Switch to English';$('moneyMode').classList.toggle('active',state.mode==='money');$('weightMode').classList.toggle('active',state.mode==='weight');$('moneyMode').setAttribute('aria-selected',state.mode==='money');$('weightMode').setAttribute('aria-selected',state.mode==='weight');$('inputPrefix').textContent=state.mode==='money'?'₹':'';$('amount').placeholder=state.mode==='money'?'100':'250';$('amount').value=digits(parse('amount'))==='—'?'':$('amount').value;document.documentElement.dataset.theme=state.theme;localizeInputs();update();}
-function update(){const t=copy[state.lang],a=parse('amount'),r=parse('rate'),b=1000;const valid=Number.isFinite(a)&&a>=0&&Number.isFinite(r)&&r>0&&Number.isFinite(b)&&b>0;const result=valid?(state.mode==='money'?a*b/r:a*r/b):NaN;$('resultValue').textContent=valid?(state.mode==='money'?digits(result)+' g':fmtMoney(result)):'—';$('resultSub').textContent=valid?(state.mode==='money'?t.moneySub(digits(a),digits(r)):t.weightSub(digits(a),digits(r))):t.invalid;}
-function setMode(mode){state.mode=mode;save('khoa-mode',mode);render();}
+function render(){
+  const t=copy[state.lang];
+  const presetValues=state.mode==='money'?[50,100,200,500]:[250,500,750,1000];
+  document.querySelectorAll('.preset').forEach((button,index)=>{
+    const value=presetValues[index];
+    button.dataset.value=String(value);
+    button.textContent=state.mode==='money'?'₹'+value:(value===1000?'1 kg':value+' g');
+    button.setAttribute('aria-label',(state.mode==='money'?'Set amount to ₹':'Set weight to ')+value+(state.mode==='money'?'':' grams'));
+  });
+  document.documentElement.lang=state.lang;
+  $('tagline').textContent=t.tagline;
+  $('moneyMode').textContent=t.money;
+  $('weightMode').textContent=t.weight;
+  $('amountLabel').textContent=state.mode==='money'?t.amountMoney:t.amountWeight;
+  $('unitHint').textContent=t.unit;
+  $('rateLabel').textContent=t.rate;
+  $('rateHint').textContent=t.rateHint;
+  $('saveRateBtn').textContent=t.saveRate;
+  $('resultLabel').textContent=state.mode==='money'?t.resultMoney:t.resultWeight;
+  $('guideBtn').textContent=t.quick;
+  $('guideBtn').setAttribute('aria-expanded',$('guide').classList.contains('open'));
+  $('guideIntro').textContent=t.guideIntro;
+  $('quantityHead').textContent=state.lang==='en'?'Quantity':'मात्रा';
+  $('englishHead').textContent=state.lang==='en'?'English':'अंग्रेज़ी';
+  $('hindiHead').textContent=state.lang==='en'?'Hindi':'हिन्दी';
+  $('resetBtn').title=t.reset;
+  $('clearBtn').title=t.clear;
+  $('clearBtn').setAttribute('aria-label',t.clear);
+  $('themeBtn').setAttribute('aria-label',state.theme==='dark'?t.light:t.dark);
+  $('themeBtn').setAttribute('aria-pressed',state.theme==='dark');
+  $('themeBtn').title=state.theme==='dark'?t.light:t.dark;
+  $('langBtn').setAttribute('aria-label',state.lang==='en'?'Switch language to Hindi':'Switch language to English');
+  $('langBtn').setAttribute('aria-pressed',state.lang==='hi');
+  $('langBtn').title=state.lang==='en'?'हिन्दी में बदलें':'Switch to English';
+  $('moneyMode').classList.toggle('active',state.mode==='money');
+  $('weightMode').classList.toggle('active',state.mode==='weight');
+  $('moneyMode').setAttribute('aria-selected',state.mode==='money');
+  $('weightMode').setAttribute('aria-selected',state.mode==='weight');
+  $('inputPrefix').textContent=state.mode==='money'?'₹':'';
+  $('amount').removeAttribute('placeholder');
+  $('amount').value=digits(parse('amount'))==='—'?'':$('amount').value;
+  document.documentElement.dataset.theme=state.theme;
+  localizeInputs();
+  update();
+}
+function update(){const t=copy[state.lang],a=parse('amount'),r=parse('rate'),b=1000;const valid=Number.isFinite(a)&&a>=0&&Number.isFinite(r)&&r>0&&Number.isFinite(b)&&b>0;const result=valid?(state.mode==='money'?a*b/r:a*r/b):NaN;document.querySelector('#themeColor').content=state.theme==='dark'?'#111a15':'#f4f6f1';$('presetsLabel').textContent=state.lang==='en'?'Common picks':'आम विकल्प';$('resultValue').textContent=valid?(state.mode==='money'?digits(result)+' g':fmtMoney(result)):'—';$('resultSub').textContent=valid?(state.mode==='money'?t.moneySub(digits(a),digits(r)):t.weightSub(digits(a),digits(r))):t.invalid;$('copyBtn').textContent=copyText[state.lang].label;$('copyBtn').setAttribute('aria-label',copyText[state.lang].label);$('copyBtn').disabled=!valid;$('copyStatus').textContent='';document.querySelectorAll('.preset').forEach(button=>{const selected=state.presetSelection===Number(button.dataset.value);button.classList.toggle('selected',selected);button.setAttribute('aria-pressed',String(selected));});}
+function setMode(mode){state.mode=mode;state.presetSelection=null;save('khoa-mode',mode);render();}
 $('moneyMode').addEventListener('click',()=>setMode('money'));$('weightMode').addEventListener('click',()=>setMode('weight'));
-$('presets').addEventListener('click',e=>{const b=e.target.closest('[data-value]');if(!b)return;const value=Number(b.dataset.value);$('amount').value=digits(value);update();$('amount').focus();});
+$('presets').addEventListener('click',e=>{const b=e.target.closest('[data-value]');if(!b)return;const value=Number(b.dataset.value);state.presetSelection=value;$('amount').value=digits(value);update();$('amount').focus();});
 document.querySelector('.switches').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const next=state.mode==='money'?'weight':'money';setMode(next);$(next==='money'?'moneyMode':'weightMode').focus();}});
 $('langBtn').addEventListener('click',()=>{state.lang=state.lang==='en'?'hi':'en';save('khoa-lang',state.lang);render();});
 $('themeBtn').addEventListener('click',()=>{state.theme=state.theme==='light'?'dark':'light';save('khoa-theme',state.theme);render();});
 $('guideBtn').addEventListener('click',()=>{$('guide').classList.toggle('open');$('guideBtn').setAttribute('aria-expanded',$('guide').classList.contains('open'));});
-['amount','rate'].forEach(id=>$(id).addEventListener('input',()=>{const el=$(id),clean=el.value.replace(/[^0-9०-९٠-٩.]/g,'');if(el.value!==clean)el.value=clean;if(id==='rate')$('rateStatus').textContent='';update();}));
+['amount','rate'].forEach(id=>$(id).addEventListener('input',()=>{const el=$(id),clean=el.value.replace(/[^0-9०-९٠-٩.]/g,'');if(el.value!==clean)el.value=clean;if(id==='amount')state.presetSelection=null;if(id==='rate')$('rateStatus').textContent='';update();}));
 
 $('amount').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur();});
 $('rate').value=read('khoa-saved-rate','0');try{localStorage.removeItem('khoa-rate');}catch{}
-$('clearBtn').addEventListener('click',()=>{$('amount').value='';update();$('amount').focus();});
+$('clearBtn').addEventListener('click',()=>{state.presetSelection=null;$('amount').value='';update();$('amount').focus();});
 $('saveRateBtn').addEventListener('click',()=>{const rate=parse('rate');if(!Number.isFinite(rate)||rate<=0){$('rateStatus').textContent=copy[state.lang].rateInvalid;return;}save('khoa-saved-rate',String(rate));$('rateStatus').textContent=copy[state.lang].rateSaved;});
-$('resetBtn').addEventListener('click',()=>{state.mode='money';save('khoa-mode','money');$('amount').value='0';$('rate').value='0';try{localStorage.removeItem('khoa-saved-rate');localStorage.removeItem('khoa-rate');}catch{}$('rateStatus').textContent='';render();$('amount').value='0';$('rate').value='0';update();$('amount').focus();});
+$('copyBtn').addEventListener('click',async()=>{if($('copyBtn').disabled)return;try{await navigator.clipboard.writeText($('resultValue').textContent);$('copyStatus').textContent=copyText[state.lang].copied;}catch{$('copyStatus').textContent=copyText[state.lang].error;}});
+$('resetBtn').addEventListener('click',()=>{state.mode='money';state.presetSelection=null;save('khoa-mode','money');$('amount').value='0';$('rate').value='0';try{localStorage.removeItem('khoa-saved-rate');localStorage.removeItem('khoa-rate');}catch{}$('rateStatus').textContent='';render();$('amount').value='0';$('rate').value='0';update();$('amount').focus();});
 render();$('amount').value='0';update();
 })();
 </script>
